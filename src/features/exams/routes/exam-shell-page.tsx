@@ -17,7 +17,6 @@ export function ExamShellPage() {
   const { examId = '' } = useParams()
   const examQuery = useExam(examId)
   const exam = examQuery.data
-
   return (
     <div className="space-y-5">
       <QueryBoundary
