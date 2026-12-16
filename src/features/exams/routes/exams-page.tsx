@@ -123,9 +123,9 @@ export function ExamsPage() {
                   <StatusPill label={copy.exams.status[exam.status] ?? exam.status} tone={statusTone(exam.status)} />
                 </div>
                 <div className="mt-auto flex flex-wrap gap-2">
-                  <Button variant="secondary" onClick={() => { window.location.href = `/exams/${exam.id}/scoring` }}>
-                    {copy.scoring.title}
-                  </Button>
+                  <a className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius)] border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-text)]" href={`/exams/${exam.id}/answer-key`}>
+                    {copy.exams.open}
+                  </a>
                   <Button
                     variant="secondary"
                     onClick={() => {

@@ -82,3 +82,42 @@ export interface ScoringConfigResponse {
   notes: string | null
   updated_at: string
 }
+
+export interface AnswerKeyItem {
+  number: number
+  value: string
+  raw_text?: string
+  status: ItemStatus
+  alternates?: string[]
+}
+
+export interface AnswerKeySection {
+  type: SectionType
+  items: AnswerKeyItem[]
+}
+
+export interface AnswerKey {
+  sections: AnswerKeySection[]
+}
+
+export interface AnswerKeyResponse {
+  exam_id: string
+  exam_status: ExamStatus
+  extraction_status: 'idle' | 'processing' | 'done' | 'failed'
+  image_paths: string[]
+  extracted?: AnswerKey | null
+  confirmed?: AnswerKey | null
+  confirmed_at?: string | null
+  error_code?: string | null
+  attempts: number
+  model?: string | null
+  prompt_version?: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface AnswerKeyUploadURL {
+  upload_url: string
+  path: string
+  token: string
+}
