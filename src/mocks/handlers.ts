@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw'
 const exams = [
   {
     id: '11111111-1111-4111-8111-111111111111',
-    title: 'Ulangan Matematika Bab 2',
+    title: 'Ulangan Ujian Contoh',
     subject: 'Matematika',
     class_name: '6A',
     status: 'draft',

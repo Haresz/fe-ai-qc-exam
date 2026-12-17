@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -72,12 +73,13 @@ export function ExamsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold text-[var(--color-text)]">{copy.exams.title}</h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.app.tagline}</p>
         </div>
         <Button
+          className="shrink-0"
           onClick={() => {
             setNotice(null)
             createExam.reset()
@@ -103,29 +105,29 @@ export function ExamsPage() {
           <Card className="py-10 text-center">
             <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.exams.emptyTitle}</h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-[var(--color-text-muted)]">{copy.exams.emptyBody}</p>
-            <Button className="mt-5" onClick={() => setEditing('new')}>
+            {/* <Button className="mt-5" onClick={() => setEditing('new')}>
               {copy.exams.create}
-            </Button>
+            </Button> */}
           </Card>
         }
       >
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {(examsQuery.data?.exams ?? []).map((exam) => (
             <li key={exam.id}>
               <Card className="flex h-full flex-col gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-lg font-semibold text-[var(--color-text)]">{exam.title}</h2>
+                <div className="flex items-start justify-between gap-3 min-w-0">
+                  <div className="min-w-0">
+                    <h2 className="text-lg font-semibold text-[var(--color-text)] truncate">{exam.title}</h2>
                     <p className="mt-1 text-sm text-[var(--color-text-muted)]">
                       {[exam.subject, exam.class_name].filter(Boolean).join(' · ') || '-'}
                     </p>
                   </div>
                   <StatusPill label={copy.exams.status[exam.status] ?? exam.status} tone={statusTone(exam.status)} />
                 </div>
-                <div className="mt-auto flex flex-wrap gap-2">
-                  <a className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius)] border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-text)]" href={`/exams/${exam.id}/answer-key`}>
+                <div className="mt-auto flex flex-wrap items-center gap-2">
+                  <Link className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius)] border border-[var(--color-border)] bg-white px-3 py-2 text-sm font-semibold text-[var(--color-text)]" to={`/exams/${exam.id}/answer-key`}>
                     {copy.exams.open}
-                  </a>
+                  </Link>
                   <Button
                     variant="secondary"
                     onClick={() => {

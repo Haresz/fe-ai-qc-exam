@@ -48,12 +48,13 @@ export function SubmissionReviewPage() {
   const ai = submission?.ai_result ?? null
   const serverResult = submission?.final_result ?? submission?.ai_result ?? null
   const effective = dirty ? draft : (draft ?? serverResult)
+  const blocker = useBlocker(dirty || studentDirty)
 
   const studentName = studentNameDraft ?? submission?.student_name ?? ''
   const absen = absenDraft ?? (submission?.absen != null ? String(submission.absen) : '')
   const className = classNameDraft ?? submission?.class_name ?? ''
 
-  const blocker = useBlocker(dirty || studentDirty)
+
 
   const findAiItem = (sectionType: string, number: number): ScoreItem | undefined => {
     const section = ai?.sections.find((s) => s.type === sectionType)
@@ -122,7 +123,7 @@ export function SubmissionReviewPage() {
     <div className="space-y-5">
       <div>
         <p className="text-sm text-[var(--color-text-muted)]">
-          <Link to={`/exams/${examId}/submissions`}>{copy.submissions.backToList}</Link>
+          <Link to={`/exams/${examId}/submissions`} className="underline">{copy.submissions.backToList}</Link>
         </p>
         <h1 className="mt-2 text-2xl font-bold text-[var(--color-text)]">{copy.review.title}</h1>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.review.subtitle}</p>

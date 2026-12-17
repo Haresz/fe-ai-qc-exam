@@ -273,7 +273,7 @@ export function ScoringPage() {
           <Card className="space-y-3">
             <label className="block">
               <span className="mb-1 block text-sm font-semibold text-[var(--color-text)]">{copy.scoring.notesLabel}</span>
-              <textarea
+              <textarea aria-label={copy.scoring.notesLabel}
                 className="w-full rounded-[var(--radius)] border border-[var(--color-border)] bg-white px-3 py-2 text-base outline-none"
                 rows={4}
                 maxLength={2000}

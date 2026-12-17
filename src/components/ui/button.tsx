@@ -20,7 +20,7 @@ export function Button({ variant = 'primary', fullWidth, className, type = 'butt
     <button
       type={type}
       className={cn(
-        'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius)] px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-[var(--radius)] px-3 py-2 text-sm font-semibold leading-5 transition-colors disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],
         fullWidth && 'w-full',
         className,

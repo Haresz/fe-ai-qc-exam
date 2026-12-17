@@ -39,6 +39,7 @@ export function SubmissionsPage() {
 
   const onCreate = () => {
     setError(null)
+    setNotice(null)
     create.mutate(
       { uploadId, files },
       {

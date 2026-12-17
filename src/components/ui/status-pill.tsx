@@ -17,7 +17,7 @@ type Props = {
 
 export function StatusPill({ label, tone = 'neutral' }: Props) {
   return (
-    <span className={cn('inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold', tones[tone])}>
+    <span style={{ padding: '4px 12px' }} className={cn('inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium leading-5 whitespace-nowrap', tones[tone])}>
       {label}
     </span>
   )
