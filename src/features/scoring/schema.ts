@@ -38,7 +38,5 @@ export const defaultScoringForm: ScoringFormValues = {
   notes: '',
   sections: [
     { type: 'multiple_choice', question_count: 20, points_each: 2, penalty_each: 0 },
-    { type: 'short_answer', question_count: 5, points_each: 4, penalty_each: 0 },
-    { type: 'essay', question_count: 2, points_each: 20, penalty_each: 0, strictness: 'medium' },
   ],
 }

@@ -8,7 +8,7 @@ import { Field } from '@/components/ui/field'
 import { StatusPill } from '@/components/ui/status-pill'
 import { QueryBoundary } from '@/components/shared/query-boundary'
 import { copy } from '@/copy/id'
-import { messageForError } from '@/lib/api/client'
+import { ApiError, messageForError } from '@/lib/api/client'
 import { scoringTotal, sectionMaxPoints, suggestPointsEach } from '@/lib/points'
 import { useScoringConfig, useSaveScoringConfig } from '../api'
 import { defaultScoringForm, scoringFormSchema, type ScoringFormValues } from '../schema'
@@ -17,6 +17,29 @@ function numberValue(value: string): number {
   if (value.trim() === '') return 0
   const n = Number(value)
   return Number.isFinite(n) ? n : 0
+}
+
+function scoringSaveErrorMessage(error: unknown): string {
+  if (error instanceof ApiError && error.code === 'invalid_input' && error.details && typeof error.details === 'object') {
+    const details = error.details as Record<string, unknown>
+    const messages: string[] = []
+    for (const [field, value] of Object.entries(details)) {
+      if (typeof value !== 'string') continue
+      const m = field.match(/^sections\[(\d+)\]\.question_count$/)
+      if (m) {
+        const count = value.match(/^must be (\d+) to match the confirmed answer key$/)?.[1]
+        if (count) messages.push(copy.scoring.questionCountMismatch(Number(count)))
+        else messages.push(copy.scoring.questionCountMismatchGeneric)
+        continue
+      }
+      if (field.startsWith('sections.') && value === 'confirmed answer key has this section') {
+        messages.push(copy.scoring.sectionMissingInConfig)
+        continue
+      }
+    }
+    if (messages.length > 0) return messages.join(' ')
+  }
+  return messageForError(error)
 }
 
 export function ScoringPage() {
@@ -29,8 +52,9 @@ export function ScoringPage() {
     resolver: zodResolver(scoringFormSchema),
     defaultValues: defaultScoringForm,
   })
-  const { fields } = useFieldArray({ control: form.control, name: 'sections' })
+  const { fields, append, remove } = useFieldArray({ control: form.control, name: 'sections' })
   const values = useWatch({ control: form.control }) as ScoringFormValues
+  const sectionTypes = (values.sections ?? []).map((s) => s.type)
 
   useEffect(() => {
     if (!query.data) return
@@ -78,6 +102,25 @@ export function ScoringPage() {
       onSuccess: () => {
         setNotice(copy.scoring.saved)
         form.reset(formValues)
+      },
+      onError: (err) => {
+        if (!(err instanceof ApiError) || err.code !== 'invalid_input' || !err.details || typeof err.details !== 'object') return
+        const details = err.details as Record<string, unknown>
+        for (const [field, value] of Object.entries(details)) {
+          if (typeof value !== 'string') continue
+          const m = field.match(/^sections\[(\d+)\]\.question_count$/)
+          if (m) {
+            const idx = Number(m[1])
+            const count = value.match(/^must be (\d+) to match the confirmed answer key$/)?.[1]
+            form.setError(`sections.${idx}.question_count`, {
+              type: 'server',
+              message: count ? copy.scoring.questionCountMismatch(Number(count)) : copy.scoring.questionCountMismatchGeneric,
+            })
+          }
+          if (field.startsWith('sections.') && value === 'confirmed answer key has this section') {
+            // section exists in key but not configured - shown via summary
+          }
+        }
       },
     })
   }
@@ -144,6 +187,19 @@ export function ScoringPage() {
             ) : null}
           </Card>
 
+          <Card className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-[var(--color-text-muted)]">{copy.scoring.sectionPickerHint}</p>
+              <div className="flex flex-wrap gap-2">
+                {(['multiple_choice','short_answer','essay'] as const).map((type) => (
+                  <Button key={type} type="button" variant="secondary" disabled={sectionTypes.includes(type)} onClick={() => append({ type, question_count: 1, points_each: 0, penalty_each: 0, ...(type === 'essay' ? { strictness: 'medium' as const } : {}), per_question_points: {} })}>
+                    {copy.scoring.addSection}: {copy.scoring.sectionTitle[type]}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </Card>
+
           {fields.map((field, index) => {
             const section = values.sections?.[index]
             const type = section?.type ?? field.type
@@ -155,7 +211,10 @@ export function ScoringPage() {
                     <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.sectionTitle[type] ?? type}</h2>
                     <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.scoring.questionCountHint}</p>
                   </div>
-                  <StatusPill label={`Total ${sectionTotal}`} tone="neutral" />
+                  <div className="flex items-center gap-2">
+                    <StatusPill label={`Total ${sectionTotal}`} tone="neutral" />
+                    <Button type="button" variant="ghost" onClick={() => remove(index)} disabled={fields.length === 1}>{copy.scoring.removeSection}</Button>
+                  </div>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-3">
@@ -171,6 +230,7 @@ export function ScoringPage() {
                         shouldValidate: true,
                       })
                     }
+                    error={form.formState.errors.sections?.[index]?.question_count?.message}
                   />
                   <Field
                     label={copy.scoring.pointsEach}
@@ -285,9 +345,9 @@ export function ScoringPage() {
           </Card>
 
           {save.error ? (
-            <p className="text-sm text-[var(--color-danger)]" role="alert">
-              {messageForError(save.error)}
-            </p>
+            <div className="rounded-[var(--radius)] bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]" role="alert">
+              <p>{scoringSaveErrorMessage(save.error)}</p>
+            </div>
           ) : null}
 
           {!matches ? (
