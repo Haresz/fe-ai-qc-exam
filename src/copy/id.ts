@@ -60,6 +60,7 @@ export const copy = {
     answerKey: 'Kunci jawaban',
     scoring: 'Pengaturan nilai',
     submissions: 'Lembar jawaban',
+    active: 'Aktif',
     lockedSubmissions: 'Konfirmasi kunci jawaban dulu.',
   },
   submissions: {

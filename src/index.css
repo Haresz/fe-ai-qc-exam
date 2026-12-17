@@ -48,7 +48,8 @@ input:focus{box-shadow:0 0 0 2px var(--color-primary)}
 @media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-\[64px_1fr_1fr_auto\]{grid-template-columns:64px 1fr 1fr auto}.md\:items-start{align-items:flex-start}.md\:p-4{padding:1rem}.md\:pt-6{padding-top:1.5rem}}
 
 .mt-4{margin-top:1rem}.space-y-1>:not([hidden])~:not([hidden]){margin-top:.25rem}
-.border-[var(--color-border)]{border-color:var(--color-border)}.border-[var(--color-danger)]{border-color:var(--color-danger)}.border-[var(--color-danger-soft)]{border-color:var(--color-danger-soft)}
+.border-\[var\(--color-border\)\]{border-color:var(--color-border)}.border-\[var\(--color-primary\)\]{border-color:var(--color-primary)}.border-\[var\(--color-danger\)\]{border-color:var(--color-danger)}.border-\[var\(--color-danger-soft\)\]{border-color:var(--color-danger-soft)}
+.bg-\[var\(--color-primary-soft\)\]{background:var(--color-primary-soft)}
 .cursor-pointer{cursor:pointer}.font-medium{font-weight:500}
 .focus\:ring-2:focus{box-shadow:0 0 0 2px var(--color-primary)}
 .ring-\[var\(--color-primary\)\]{--tw-ring-color:var(--color-primary)}

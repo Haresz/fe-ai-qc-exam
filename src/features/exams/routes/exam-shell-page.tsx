@@ -60,15 +60,31 @@ export function ExamShellPage() {
                       }
                       aria-disabled={locked}
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-bg)] text-sm font-semibold text-[var(--color-text)]">
-                          {index + 1}
-                        </span>
-                        <div>
-                          <p className="text-sm font-semibold text-[var(--color-text)]">{step.label}</p>
-                          {locked ? <p className="text-xs text-[var(--color-text-muted)]">{copy.steps.lockedSubmissions}</p> : null}
+                      {({ isActive }) => (
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={cn(
+                              'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold',
+                              isActive
+                                ? 'bg-[var(--color-primary)] text-white'
+                                : 'bg-[var(--color-bg)] text-[var(--color-text)]',
+                            )}
+                          >
+                            {index + 1}
+                          </span>
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="text-sm font-semibold text-[var(--color-text)]">{step.label}</p>
+                              {isActive ? (
+                                <span className="rounded-full bg-[var(--color-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)]">
+                                  {copy.steps.active}
+                                </span>
+                              ) : null}
+                            </div>
+                            {locked ? <p className="text-xs text-[var(--color-text-muted)]">{copy.steps.lockedSubmissions}</p> : null}
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </NavLink>
                   )
                 })}
