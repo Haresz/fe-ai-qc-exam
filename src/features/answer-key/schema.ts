@@ -25,6 +25,7 @@ export const answerKeyResponseSchema = z.object({
   exam_id: z.string().uuid(),
   exam_status: z.enum(['draft', 'key_review', 'key_confirmed', 'archived']),
   extraction_status: z.enum(['idle', 'processing', 'done', 'failed']),
+  input_method: z.enum(['ai', 'manual']),
   image_paths: z.array(z.string()),
   extracted: answerKeySchema.nullable().optional(),
   confirmed: answerKeySchema.nullable().optional(),

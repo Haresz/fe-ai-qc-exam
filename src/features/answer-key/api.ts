@@ -60,6 +60,30 @@ export function useUploadAnswerKey(examId: string) {
   })
 }
 
+export function useRetryAnswerKey(examId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async () => answerKeyResponseSchema.parse(await api.post(`/v1/exams/${examId}/answer-key/retry`)),
+    onSuccess: (data) => {
+      qc.setQueryData(answerKeyKeys.detail(examId), data)
+      void qc.invalidateQueries({ queryKey: examKeys.detail(examId) })
+    },
+  })
+}
+
+export function useSaveManualAnswerKey(examId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (key: AnswerKey) =>
+      answerKeyResponseSchema.parse(await api.put(`/v1/exams/${examId}/answer-key/manual`, answerKeySchema.parse(key))),
+    onSuccess: (data) => {
+      qc.setQueryData(answerKeyKeys.detail(examId), data)
+      void qc.invalidateQueries({ queryKey: examKeys.all })
+      void qc.invalidateQueries({ queryKey: examKeys.detail(examId) })
+    },
+  })
+}
+
 export function useConfirmAnswerKey(examId: string) {
   const qc = useQueryClient()
   return useMutation({
