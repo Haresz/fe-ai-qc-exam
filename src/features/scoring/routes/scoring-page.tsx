@@ -28,8 +28,10 @@ function scoringSaveErrorMessage(error: unknown): string {
       const m = field.match(/^sections\[(\d+)\]\.question_count$/)
       if (m) {
         const count = value.match(/^must be (\d+) to match the confirmed answer key$/)?.[1]
-        if (count) messages.push(copy.scoring.questionCountMismatch(Number(count)))
-        else messages.push(copy.scoring.questionCountMismatchGeneric)
+        if (count !== undefined) {
+          const n = Number(count)
+          messages.push(n === 0 ? copy.scoring.sectionNotInKey : copy.scoring.questionCountMismatch(n))
+        } else messages.push(copy.scoring.questionCountMismatchGeneric)
         continue
       }
       if (field.startsWith('sections.') && value === 'confirmed answer key has this section') {
@@ -112,9 +114,10 @@ export function ScoringPage() {
           if (m) {
             const idx = Number(m[1])
             const count = value.match(/^must be (\d+) to match the confirmed answer key$/)?.[1]
+            const n = count !== undefined ? Number(count) : null
             form.setError(`sections.${idx}.question_count`, {
               type: 'server',
-              message: count ? copy.scoring.questionCountMismatch(Number(count)) : copy.scoring.questionCountMismatchGeneric,
+              message: n === null ? copy.scoring.questionCountMismatchGeneric : n === 0 ? copy.scoring.sectionNotInKey : copy.scoring.questionCountMismatch(n),
             })
           }
           if (field.startsWith('sections.') && value === 'confirmed answer key has this section') {

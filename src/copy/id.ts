@@ -189,6 +189,7 @@ export const copy = {
     questionCountHint: 'Jumlah soal harus sama dengan kunci jawaban yang sudah dikonfirmasi.',
     questionCountMismatch: (count: number) => `Jumlah soal harus ${count} agar sama dengan kunci jawaban yang sudah dikonfirmasi.`,
     questionCountMismatchGeneric: 'Jumlah soal harus sama dengan kunci jawaban yang sudah dikonfirmasi.',
+    sectionNotInKey: 'Bagian ini tidak ada di kunci jawaban yang dikonfirmasi. Hapus bagian ini.',
     sectionMissingInConfig: 'Ada bagian di kunci jawaban yang belum diatur. Tambahkan bagian tersebut atau periksa kembali kunci jawaban.',
     pointsEach: 'Poin per soal',
     penaltyEach: 'Pengurangan jika salah',
