@@ -119,10 +119,10 @@ export function ExamsPage() {
                   <div className="min-w-0">
                     <h2 className="text-lg font-semibold text-[var(--color-text)] truncate">{exam.title}</h2>
                     <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                      {[exam.subject, exam.class_name].filter(Boolean).join(' · ') || '-'}
+                      {[exam.subject, exam.class_name].filter(Boolean).join(' · ') || copy.app.emptyValue}
                     </p>
                   </div>
-                  <StatusPill label={copy.exams.status[exam.status] ?? exam.status} tone={statusTone(exam.status)} />
+                  <StatusPill label={copy.exams.status[exam.status] ?? copy.app.emptyValue} tone={statusTone(exam.status)} />
                 </div>
                 <div className="mt-auto flex flex-wrap items-center gap-2">
                   <Link className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius)] border border-[var(--color-border)] bg-white px-3 py-2 text-sm font-semibold text-[var(--color-text)]" to={`/exams/${exam.id}/answer-key`}>

@@ -25,12 +25,12 @@ export class ApiError extends Error {
 
 export function messageForError(error: unknown): string {
   if (error instanceof ApiError) {
-    return copy.errors[error.code] ?? copy.errors.generic ?? 'Terjadi kendala.'
+    return copy.errors[error.code] ?? copy.errors.generic!
   }
   if (error instanceof Error && error.message === 'NETWORK_ERROR') {
-    return copy.errors.network ?? 'Koneksi bermasalah.'
+    return copy.errors.network!
   }
-  return copy.errors.generic ?? 'Terjadi kendala.'
+  return copy.errors.generic!
 }
 
 const baseUrl = () => (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? ''
@@ -48,7 +48,7 @@ async function parseError(response: Response): Promise<ApiError> {
     body = null
   }
   const code = body?.error?.code ?? (response.status === 401 ? 'unauthorized' : 'internal_error')
-  const message = body?.error?.message ?? copy.errors[code] ?? copy.errors.generic ?? 'Terjadi kendala.'
+  const message = body?.error?.message ?? copy.errors[code] ?? copy.errors.generic!
   return new ApiError(code, response.status, message, body?.error?.details)
 }
 

@@ -25,8 +25,7 @@ function statusTone(status: string) {
 }
 
 function statusLabel(status: string) {
-  const map: Record<string, string> = { correct: 'Benar', wrong: 'Salah', blank: 'Kosong', partial: 'Sebagian', unreadable: 'Tidak terbaca' }
-  return map[status] ?? status
+  return copy.review.itemStatus[status] ?? copy.app.emptyValue
 }
 
 export function SubmissionReviewPage() {
@@ -174,9 +173,9 @@ export function SubmissionReviewPage() {
                 <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-sm text-[var(--color-text-muted)]">{copy.review.total}</p>
-                    <p className="text-2xl font-bold text-[var(--color-text)]">{formatPoints(totals.total_centipoints)} / {formatPoints(totals.max_centipoints)}</p>
+                    <p className="text-2xl font-bold text-[var(--color-text)]">{copy.review.scoreValue(formatPoints(totals.total_centipoints), formatPoints(totals.max_centipoints))}</p>
                   </div>
-                  <StatusPill label={submission.status === 'graded' ? (copy.submissions.status.graded ?? 'Selesai') : (copy.submissions.status.review_needed ?? 'Perlu diperiksa')} tone={submission.status === 'graded' ? 'success' : 'warning'} />
+                  <StatusPill label={submission.status === 'graded' ? copy.submissions.status.graded : copy.submissions.status.review_needed} tone={submission.status === 'graded' ? 'success' : 'warning'} />
                 </Card>
 
                 <Card className="space-y-3">
@@ -187,7 +186,7 @@ export function SubmissionReviewPage() {
                     <ul className="flex flex-wrap gap-2">
                       {totals.wrong_questions.map((w) => (
                         <li key={`${w.section}-${w.number}`} className="rounded-full bg-[var(--color-danger-soft)] px-3 py-1 text-sm text-[var(--color-danger)]">
-                          {(copy.scoring.sectionTitle[w.section] ?? w.section)} no. {w.number}
+                          {copy.review.wrongQuestion(copy.scoring.sectionTitle[w.section] ?? copy.app.emptyValue, w.number)}
                         </li>
                       ))}
                     </ul>
@@ -197,8 +196,8 @@ export function SubmissionReviewPage() {
                 {totals.sections.map((section: ScoreSection, sectionIndex) => (
                   <Card key={`${section.type}-${sectionIndex}`} className="space-y-3">
                     <div className="flex items-center justify-between gap-3">
-                      <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.sectionTitle[section.type] ?? section.type}</h2>
-                      <span className="text-sm text-[var(--color-text-muted)]">{copy.review.sectionTotal}: {formatPoints(section.subtotal_centipoints)} / {formatPoints(section.max_centipoints)}</span>
+                      <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.sectionTitle[section.type] ?? copy.app.emptyValue}</h2>
+                      <span className="text-sm text-[var(--color-text-muted)]">{copy.review.sectionTotal}: {copy.review.scoreValue(formatPoints(section.subtotal_centipoints), formatPoints(section.max_centipoints))}</span>
                     </div>
                     <div className="space-y-3">
                       {section.items.map((item, itemIndex) => {
@@ -206,7 +205,7 @@ export function SubmissionReviewPage() {
                         return (
                           <div key={`${section.type}-${item.number}`} className="rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <p className="text-sm font-semibold text-[var(--color-text)]">No. {item.number}</p>
+                              <p className="text-sm font-semibold text-[var(--color-text)]">{copy.review.questionLabel(item.number)}</p>
                               <div className="flex items-center gap-2">
                                 {item.overridden ? <StatusPill label={copy.review.overridden} tone="info" /> : null}
                                 <StatusPill label={statusLabel(item.status)} tone={statusTone(item.status) as any} />
@@ -215,11 +214,11 @@ export function SubmissionReviewPage() {
                             <div className="mt-3 grid gap-3 md:grid-cols-2">
                               <div>
                                 <p className="text-xs font-semibold text-[var(--color-text-muted)]">{copy.review.expected}</p>
-                                <p className="mt-1 text-sm text-[var(--color-text)]">{item.expected || '-'}</p>
+                                <p className="mt-1 text-sm text-[var(--color-text)]">{item.expected || copy.app.emptyValue}</p>
                               </div>
                               <div>
                                 <p className="text-xs font-semibold text-[var(--color-text-muted)]">{copy.review.given}</p>
-                                <p className="mt-1 text-sm text-[var(--color-text)]">{item.given || '-'}</p>
+                                <p className="mt-1 text-sm text-[var(--color-text)]">{item.given || copy.app.emptyValue}</p>
                               </div>
                             </div>
                             {item.reason ? (
@@ -230,7 +229,7 @@ export function SubmissionReviewPage() {
                             ) : null}
                             <div className="mt-3 flex flex-wrap items-end gap-3">
                               <label className="block">
-                                <span className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]">{copy.review.yourScore} (maks {formatPoints(item.max_centipoints)})</span>
+                                <span className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]">{copy.review.yourScoreWithMaximum(formatPoints(item.max_centipoints))}</span>
                                 <input
                                   type="number"
                                   min={0}
@@ -241,7 +240,7 @@ export function SubmissionReviewPage() {
                                 />
                               </label>
                               {aiItem ? (
-                                <p className="text-sm text-[var(--color-text-muted)]">{copy.review.aiSuggestion}: {formatPoints(aiItem.awarded_centipoints)}</p>
+                                <p className="text-sm text-[var(--color-text-muted)]">{copy.review.aiSuggestionValue(formatPoints(aiItem.awarded_centipoints))}</p>
                               ) : null}
                               {item.overridden && aiItem ? (
                                 <button type="button" className="text-sm font-semibold text-[var(--color-primary)] underline" onClick={() => restoreAi(sectionIndex, itemIndex)}>
@@ -259,7 +258,7 @@ export function SubmissionReviewPage() {
                 {finalize.error ? <p className="text-sm text-[var(--color-danger)]" role="alert">{messageForError(finalize.error)}</p> : null}
 
                 <div className="sticky bottom-0 flex flex-col gap-3 border-t border-[var(--color-border)] bg-[var(--color-bg)] py-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm text-[var(--color-text-muted)]">{copy.review.total}: <span className="font-semibold text-[var(--color-text)]">{formatPoints(totals.total_centipoints)} / {formatPoints(totals.max_centipoints)}</span></p>
+                  <p className="text-sm text-[var(--color-text-muted)]">{copy.review.total}: <span className="font-semibold text-[var(--color-text)]">{copy.review.scoreValue(formatPoints(totals.total_centipoints), formatPoints(totals.max_centipoints))}</span></p>
                   <Button onClick={onFinalize} disabled={finalize.isPending || !effective || submission.status === 'processing'}>
                     {finalize.isPending ? copy.review.saving : copy.review.saveFinal}
                   </Button>
@@ -273,13 +272,13 @@ export function SubmissionReviewPage() {
       </QueryBoundary>
 
       {blocker.state === 'blocked' ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label={copy.scoring.unsavedTitle}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label={copy.app.unsavedTitle}>
           <Card className="w-full max-w-md">
-            <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.unsavedTitle}</h2>
-            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{copy.scoring.unsavedBody}</p>
+            <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.app.unsavedTitle}</h2>
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{copy.app.unsavedBody}</p>
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button variant="secondary" onClick={() => blocker.reset()}>{copy.scoring.stay}</Button>
-              <Button variant="danger" onClick={() => blocker.proceed()}>{copy.scoring.leave}</Button>
+              <Button variant="secondary" onClick={() => blocker.reset()}>{copy.app.stay}</Button>
+              <Button variant="danger" onClick={() => blocker.proceed()}>{copy.app.leave}</Button>
             </div>
           </Card>
         </div>

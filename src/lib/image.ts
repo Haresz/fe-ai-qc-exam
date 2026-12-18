@@ -1,3 +1,5 @@
+import { copy } from '@/copy/id'
+
 export type PreparedImage = {
   file: File
   originalName: string
@@ -69,7 +71,7 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     throw new Error('IMAGE_TOO_LARGE')
   }
 
-  const name = file.name.replace(/\.[^.]+$/, '') || 'jawaban'
+  const name = file.name.replace(/\.[^.]+$/, '') || copy.upload.defaultFileName
   const prepared = new File([blob], `${name}.jpg`, { type: 'image/jpeg' })
   return { file: prepared, originalName: file.name }
 }

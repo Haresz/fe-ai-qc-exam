@@ -69,11 +69,11 @@ function parseManualSections(sections: ManualSection[]): { key?: AnswerKey; erro
     const seenNumbers = new Set<number>()
     const items: AnswerKeyItem[] = section.items.map((item, ii) => {
       const n = Number(item.number)
-      if (!Number.isInteger(n) || n < 1) errors[`sections.${si}.items.${ii}.number`] = 'Nomor soal harus angka 1 atau lebih.'
-      else if (seenNumbers.has(n)) errors[`sections.${si}.items.${ii}.number`] = 'Nomor soal tidak boleh sama.'
+      if (!Number.isInteger(n) || n < 1) errors[`sections.${si}.items.${ii}.number`] = copy.answerKey.questionNumberInvalid
+      else if (seenNumbers.has(n)) errors[`sections.${si}.items.${ii}.number`] = copy.answerKey.questionNumberDuplicate
       else seenNumbers.add(n)
       const value = item.value.trim()
-      if (!value) errors[`sections.${si}.items.${ii}.value`] = 'Jawaban wajib diisi.'
+      if (!value) errors[`sections.${si}.items.${ii}.value`] = copy.answerKey.answerRequired
       return { number: Number.isInteger(n) && n > 0 ? n : 0, value, status: 'clear' as const }
     })
     return { type: section.type, items }
@@ -311,7 +311,7 @@ export function AnswerKeyPage() {
                 ) : null}
               </div>
               <StatusPill
-                label={copy.answerKey.status[extraction] ?? extraction}
+                label={copy.answerKey.status[extraction] ?? copy.app.emptyValue}
                 tone={extraction === 'done' ? 'success' : extraction === 'processing' ? 'info' : extraction === 'failed' ? 'danger' : 'neutral'}
               />
             </Card>
@@ -344,30 +344,30 @@ export function AnswerKeyPage() {
 {effectiveDraft.sections.map((section: AnswerKeySection, sectionIndex) => (
                   <Card key={`${section.type}-${sectionIndex}`} className="space-y-3">
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-base font-semibold text-[var(--color-text)]">{copy.scoring.sectionTitle[section.type] ?? section.type}</h3>
-                      <span className="text-sm text-[var(--color-text-muted)]">{section.items.length} soal</span>
+                      <h3 className="text-base font-semibold text-[var(--color-text)]">{copy.scoring.sectionTitle[section.type] ?? copy.app.emptyValue}</h3>
+                      <span className="text-sm text-[var(--color-text-muted)]">{copy.answerKey.questionCount(section.items.length)}</span>
                     </div>
                     <div className="space-y-2">
                       {section.items.map((item, itemIndex) => (
                         <div key={`${section.type}-${item.number}`} className="grid gap-2 rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-3 md:grid-cols-[64px_1fr_1fr_auto] md:items-start">
-                          <div className="text-sm font-semibold text-[var(--color-text)]">No. {item.number}</div>
+                          <div className="text-sm font-semibold text-[var(--color-text)]">{copy.answerKey.questionLabel(item.number)}</div>
                           <label className="block">
                             <span className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]">{copy.answerKey.answerLabel}</span>
                             <input
                               className="min-h-11 w-full rounded-[var(--radius)] border border-[var(--color-border)] bg-white px-3 py-2 text-base"
                               value={item.value}
                               onChange={(e) => updateItem(sectionIndex, itemIndex, e.target.value)}
-                              aria-label={`${copy.answerKey.answerLabel} ${item.number}`}
+                              aria-label={copy.answerKey.answerNumberLabel(item.number)}
                             />
                           </label>
                           <div>
                             <p className="mb-1 text-xs font-semibold text-[var(--color-text-muted)]">{copy.answerKey.rawTextLabel}</p>
                             <p className="min-h-11 rounded-[var(--radius)] border border-[var(--color-border)] bg-white px-3 py-2 text-sm text-[var(--color-text-muted)]">
-                              {item.raw_text || '-'}
+                              {item.raw_text || copy.app.emptyValue}
                             </p>
                           </div>
                           <div className="flex items-center gap-2 pt-1 md:pt-6">
-                            <StatusPill label={copy.answerKey.itemStatus[item.status] ?? item.status} tone={itemTone(item.status)} />
+                            <StatusPill label={copy.answerKey.itemStatus[item.status] ?? copy.app.emptyValue} tone={itemTone(item.status)} />
                             {needsCheck(item) ? (
                               <button type="button" className="text-sm font-semibold text-[var(--color-primary)] underline" onClick={() => markChecked(sectionIndex, itemIndex)}>
                                 {copy.answerKey.markChecked}
@@ -520,13 +520,13 @@ export function AnswerKeyPage() {
         ) : null}
       </QueryBoundary>
       {blocker.state === 'blocked' ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label={copy.scoring.unsavedTitle}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label={copy.app.unsavedTitle}>
           <Card className="w-full max-w-md">
-            <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.unsavedTitle}</h2>
-            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{copy.scoring.unsavedBody}</p>
+            <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.app.unsavedTitle}</h2>
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{copy.app.unsavedBody}</p>
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button variant="secondary" onClick={() => blocker.reset()}>{copy.scoring.stay}</Button>
-              <Button variant="danger" onClick={() => blocker.proceed()}>{copy.scoring.leave}</Button>
+              <Button variant="secondary" onClick={() => blocker.reset()}>{copy.app.stay}</Button>
+              <Button variant="danger" onClick={() => blocker.proceed()}>{copy.app.leave}</Button>
             </div>
           </Card>
         </div>

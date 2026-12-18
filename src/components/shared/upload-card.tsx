@@ -81,7 +81,7 @@ export function UploadCard({ files, onChange, disabled, title, hint, pickLabel, 
                   <p className="truncate text-sm font-semibold text-text">{file.name}</p>
                   <p className="mt-1 text-sm text-text-muted">{copy.upload.fileSize(Math.max(1, Math.round(file.size / 1024)))}</p>
                 </div>
-                <Button variant="ghost" className="shrink-0 px-2" onClick={() => removeAt(index)} disabled={disabled} aria-label={`${removeLabel} ${file.name}`}>
+                <Button variant="ghost" className="shrink-0 px-2" onClick={() => removeAt(index)} disabled={disabled} aria-label={copy.upload.removeFile(file.name)}>
                   <Trash2 className="h-5 w-5" aria-hidden />
                   <span className="hidden sm:inline">{removeLabel}</span>
                 </Button>

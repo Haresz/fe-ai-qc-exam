@@ -211,11 +211,11 @@ export function ScoringPage() {
               <Card key={field.id} className="space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.sectionTitle[type] ?? type}</h2>
+                    <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.sectionTitle[type] ?? copy.app.emptyValue}</h2>
                     <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.scoring.questionCountHint}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <StatusPill label={`Total ${sectionTotal}`} tone="neutral" />
+                    <StatusPill label={copy.scoring.sectionTotal(sectionTotal)} tone="neutral" />
                     <Button type="button" variant="ghost" onClick={() => remove(index)} disabled={fields.length === 1}>{copy.scoring.removeSection}</Button>
                   </div>
                 </div>
@@ -300,14 +300,14 @@ export function ScoringPage() {
                 ) : null}
 
                 <details className="rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-bg)] p-3">
-                  <summary className="cursor-pointer text-sm font-semibold text-[var(--color-text)]">Atur poin per soal</summary>
+                  <summary className="cursor-pointer text-sm font-semibold text-[var(--color-text)]">{copy.scoring.perQuestion}</summary>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
                     {Array.from({ length: Math.max(0, section?.question_count ?? 0) }, (_, i) => {
                       const q = String(i + 1)
                       const override = section?.per_question_points?.[q]
                       return (
                         <label key={q} className="block">
-                          <span className="mb-1 block text-sm text-[var(--color-text-muted)]">Soal {q}</span>
+                          <span className="mb-1 block text-sm text-[var(--color-text-muted)]">{copy.scoring.questionLabel(Number(q))}</span>
                           <input
                             type="number"
                             min={0}
@@ -371,13 +371,13 @@ export function ScoringPage() {
       </QueryBoundary>
 
       {blocker.state === 'blocked' ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label={copy.scoring.unsavedTitle}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-label={copy.app.unsavedTitle}>
           <Card className="w-full max-w-md">
-            <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.scoring.unsavedTitle}</h2>
-            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{copy.scoring.unsavedBody}</p>
+            <h2 className="text-lg font-semibold text-[var(--color-text)]">{copy.app.unsavedTitle}</h2>
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{copy.app.unsavedBody}</p>
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button variant="secondary" onClick={() => blocker.reset()}>{copy.scoring.stay}</Button>
-              <Button variant="danger" onClick={() => blocker.proceed()}>{copy.scoring.leave}</Button>
+              <Button variant="secondary" onClick={() => blocker.reset()}>{copy.app.stay}</Button>
+              <Button variant="danger" onClick={() => blocker.proceed()}>{copy.app.leave}</Button>
             </div>
           </Card>
         </div>

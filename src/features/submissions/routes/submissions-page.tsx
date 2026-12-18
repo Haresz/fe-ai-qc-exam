@@ -106,21 +106,21 @@ export function SubmissionsPage() {
         >
           <div className="space-y-3">
             {rows.map((s) => {
-              const name = s.student_name || '-'
+              const name = s.student_name || copy.app.emptyValue
               const score = s.final_total_centipoints ?? s.ai_total_centipoints
               return (
                 <Card key={s.id} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <p className="text-base font-semibold text-[var(--color-text)]">{name}</p>
                     <p className="text-sm text-[var(--color-text-muted)]">
-                      {[s.absen != null ? `No. ${s.absen}` : null, s.class_name].filter(Boolean).join(' · ') || '-'}
+                      {[s.absen != null ? copy.submissions.studentNumber(s.absen) : null, s.class_name].filter(Boolean).join(' · ') || copy.app.emptyValue}
                     </p>
                     {s.error_code ? <p className="text-sm text-[var(--color-danger)]">{copy.errors[s.error_code] ?? copy.errors.generic}</p> : null}
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <StatusPill label={copy.submissions.status[s.status] ?? s.status} tone={tone(s.status) as any} />
+                    <StatusPill label={copy.submissions.status[s.status] ?? copy.app.emptyValue} tone={tone(s.status) as any} />
                     <span className="min-w-[72px] text-sm font-semibold text-[var(--color-text)]">
-                      {score != null && s.max_centipoints != null ? `${formatPoints(score)} / ${formatPoints(s.max_centipoints)}` : '-'}
+                      {score != null && s.max_centipoints != null ? copy.submissions.scoreValue(formatPoints(score), formatPoints(s.max_centipoints)) : copy.app.emptyValue}
                     </span>
                     {s.status === 'failed' ? (
                       <Button variant="secondary" onClick={() => retry.mutate(s.id)} disabled={retry.isPending}>

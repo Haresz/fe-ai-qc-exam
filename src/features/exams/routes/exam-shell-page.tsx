@@ -33,10 +33,10 @@ export function ExamShellPage() {
                 </p>
                 <h1 className="mt-2 text-2xl font-bold text-[var(--color-text)]">{exam.title}</h1>
                 <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                  {[exam.subject, exam.class_name].filter(Boolean).join(' · ') || '-'}
+                  {[exam.subject, exam.class_name].filter(Boolean).join(' · ') || copy.app.emptyValue}
                 </p>
               </div>
-              <StatusPill label={copy.exams.status[exam.status] ?? exam.status} tone={exam.status === 'key_confirmed' ? 'success' : exam.status === 'key_review' ? 'info' : 'neutral'} />
+              <StatusPill label={copy.exams.status[exam.status] ?? copy.app.emptyValue} tone={exam.status === 'key_confirmed' ? 'success' : exam.status === 'key_review' ? 'info' : 'neutral'} />
             </div>
 
             <Card className="p-3 md:p-4">
