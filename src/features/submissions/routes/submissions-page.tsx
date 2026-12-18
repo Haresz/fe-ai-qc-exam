@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { QueryBoundary } from '@/components/shared/query-boundary'
-import { UploadDropzone } from '@/components/shared/upload-dropzone'
+import { UploadCard } from '@/components/shared/upload-card'
 import { copy } from '@/copy/id'
 import { messageForError } from '@/lib/api/client'
 import { formatPoints } from '@/lib/points'
@@ -73,7 +73,7 @@ export function SubmissionsPage() {
             {copy.errors.key_not_confirmed}
           </p>
         ) : null}
-        <UploadDropzone
+        <UploadCard
           files={files}
           onChange={setFiles}
           disabled={!canAdd || create.isPending}

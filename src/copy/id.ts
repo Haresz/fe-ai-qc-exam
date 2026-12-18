@@ -12,6 +12,7 @@ export const copy = {
     delete: 'Hapus',
     confirm: 'Ya, lanjutkan',
     close: 'Tutup',
+    undo: 'Urungkan',
     logout: 'Keluar',
   },
   auth: {
@@ -55,12 +56,19 @@ export const copy = {
       archived: 'Diarsipkan',
     } as Record<string, string>,
   },
+  upload: {
+    pageCount: (count: number) => `${count} foto dipilih.`,
+    fileSize: (kilobytes: number) => `${kilobytes} KB`,
+    previewAlt: (fileName: string) => `Pratinjau ${fileName}`,
+  },
   steps: {
     title: 'Langkah pengerjaan',
     answerKey: 'Kunci jawaban',
     scoring: 'Pengaturan nilai',
     submissions: 'Lembar jawaban',
     active: 'Aktif',
+    completed: 'Selesai',
+    locked: 'Terkunci',
     lockedSubmissions: 'Konfirmasi kunci jawaban dulu.',
   },
   submissions: {

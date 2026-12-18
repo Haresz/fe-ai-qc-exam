@@ -9,10 +9,10 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-strong)]',
-  secondary: 'bg-white text-[var(--color-text)] border border-[var(--color-border)] hover:bg-[var(--color-bg)]',
-  danger: 'bg-[var(--color-danger)] text-white hover:brightness-95',
-  ghost: 'bg-transparent text-[var(--color-text)] hover:bg-[var(--color-bg)]',
+  primary: 'bg-primary text-surface hover:bg-primary-strong',
+  secondary: 'border border-border bg-surface text-text hover:bg-bg',
+  danger: 'bg-danger text-surface hover:brightness-95',
+  ghost: 'bg-transparent text-text hover:bg-bg',
 }
 
 export function Button({ variant = 'primary', fullWidth, className, type = 'button', ...props }: Props) {
@@ -20,7 +20,7 @@ export function Button({ variant = 'primary', fullWidth, className, type = 'butt
     <button
       type={type}
       className={cn(
-        'inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-[var(--radius)] px-3 py-2 text-sm font-semibold leading-5 transition-colors disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex min-h-11 min-w-11 touch-manipulation items-center justify-center gap-2 rounded-card px-4 py-2 text-sm font-semibold leading-5 transition-colors duration-200 ease-out select-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none',
         variants[variant],
         fullWidth && 'w-full',
         className,

@@ -4,7 +4,7 @@ import { useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
+import { FormField } from '@/components/ui/form-field'
 import { StatusPill } from '@/components/ui/status-pill'
 import { QueryBoundary } from '@/components/shared/query-boundary'
 import { copy } from '@/copy/id'
@@ -161,7 +161,7 @@ export function ScoringPage() {
           <Card className="space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-xs">
-                <Field
+                <FormField
                   label={copy.scoring.targetTotal}
                   name="target_total"
                   type="number"
@@ -221,7 +221,7 @@ export function ScoringPage() {
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-3">
-                  <Field
+                  <FormField
                     label={copy.scoring.questionCount}
                     name={`sections.${index}.question_count`}
                     type="number"
@@ -235,7 +235,7 @@ export function ScoringPage() {
                     }
                     error={form.formState.errors.sections?.[index]?.question_count?.message}
                   />
-                  <Field
+                  <FormField
                     label={copy.scoring.pointsEach}
                     name={`sections.${index}.points_each`}
                     type="number"
@@ -250,7 +250,7 @@ export function ScoringPage() {
                     error={form.formState.errors.sections?.[index]?.points_each?.message}
                   />
                   {type !== 'essay' ? (
-                    <Field
+                    <FormField
                       label={copy.scoring.penaltyEach}
                       name={`sections.${index}.penalty_each`}
                       type="number"

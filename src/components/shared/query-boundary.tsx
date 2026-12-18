@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { copy } from '@/copy/id'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 
 type Props = {
   isLoading: boolean
@@ -14,7 +15,7 @@ type Props = {
 
 export function QueryBoundary({ isLoading, error, isEmpty, onRetry, loading, empty, children }: Props) {
   if (isLoading) {
-    return <>{loading ?? <p className="p-4 text-sm text-[var(--color-text-muted)]">{copy.app.loading}</p>}</>
+    return <>{loading ?? <Skeleton />}</>
   }
   if (error) {
     const message = error instanceof Error ? error.message : copy.errors.generic

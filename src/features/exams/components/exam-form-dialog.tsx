@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Field } from '@/components/ui/field'
+import { FormField } from '@/components/ui/form-field'
 import { copy } from '@/copy/id'
 import { examFormSchema, type Exam, type ExamFormValues } from '../schema'
 
@@ -40,19 +40,19 @@ export function ExamFormDialog({ open, exam, busy, error, onClose, onSubmit }: P
       <Card className="w-full max-w-lg">
         <h2 className="text-xl font-semibold text-[var(--color-text)]">{title}</h2>
         <form className="mt-5 space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
-          <Field
+          <FormField
             label={copy.exams.examTitle}
             placeholder={copy.exams.examTitlePlaceholder}
             error={form.formState.errors.title?.message}
             {...form.register('title')}
           />
-          <Field
+          <FormField
             label={copy.exams.subject}
             placeholder={copy.exams.subjectPlaceholder}
             error={form.formState.errors.subject?.message}
             {...form.register('subject')}
           />
-          <Field
+          <FormField
             label={copy.exams.className}
             placeholder={copy.exams.classNamePlaceholder}
             error={form.formState.errors.class_name?.message}

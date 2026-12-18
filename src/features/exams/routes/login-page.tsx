@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/app/use-auth'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Field } from '@/components/ui/field'
+import { FormField } from '@/components/ui/form-field'
 import { copy } from '@/copy/id'
 
 export function LoginPage() {
@@ -40,7 +40,7 @@ export function LoginPage() {
         <h1 className="mt-2 text-2xl font-bold text-[var(--color-text)]">{copy.auth.title}</h1>
         <p className="mt-2 text-sm text-[var(--color-text-muted)]">{copy.auth.subtitle}</p>
         <form className="mt-6 space-y-4" onSubmit={(e) => void onSubmit(e)}>
-          <Field
+          <FormField
             label={copy.auth.email}
             name="email"
             type="email"
@@ -49,7 +49,7 @@ export function LoginPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <Field
+          <FormField
             label={copy.auth.password}
             name="password"
             type="password"

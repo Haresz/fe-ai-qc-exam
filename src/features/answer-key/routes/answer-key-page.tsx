@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { QueryBoundary } from '@/components/shared/query-boundary'
-import { UploadDropzone } from '@/components/shared/upload-dropzone'
+import { UploadCard } from '@/components/shared/upload-card'
 import { copy } from '@/copy/id'
 import { messageForError } from '@/lib/api/client'
 import type { Exam } from '@/features/exams/schema'
@@ -257,7 +257,7 @@ export function AnswerKeyPage() {
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.answerKey.subtitle}</p>
         </div>
 
-        <UploadDropzone
+        <UploadCard
           files={files}
           onChange={setFiles}
           disabled={upload.isPending}

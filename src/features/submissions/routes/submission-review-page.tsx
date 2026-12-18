@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useBlocker, useOutletContext, useParams } from 'react-router-dom'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
+import { FormField } from '@/components/ui/form-field'
 import { StatusPill } from '@/components/ui/status-pill'
 import { QueryBoundary } from '@/components/shared/query-boundary'
 import { copy } from '@/copy/id'
@@ -157,9 +157,9 @@ export function SubmissionReviewPage() {
                 ) : null}
               </div>
               <div className="grid gap-4 md:grid-cols-3">
-                <Field label={copy.review.studentName} name="student_name" value={studentName} onChange={(e) => { setStudentNameDraft(e.target.value); setStudentDirty(true); setNotice(null) }} />
-                <Field label={copy.review.absen} name="absen" type="number" min={1} value={absen} onChange={(e) => { setAbsenDraft(e.target.value); setStudentDirty(true); setNotice(null) }} />
-                <Field label={copy.review.className} name="class_name" value={className} onChange={(e) => { setClassNameDraft(e.target.value); setStudentDirty(true); setNotice(null) }} />
+                <FormField label={copy.review.studentName} name="student_name" value={studentName} onChange={(e) => { setStudentNameDraft(e.target.value); setStudentDirty(true); setNotice(null) }} />
+                <FormField label={copy.review.absen} name="absen" type="number" min={1} value={absen} onChange={(e) => { setAbsenDraft(e.target.value); setStudentDirty(true); setNotice(null) }} />
+                <FormField label={copy.review.className} name="class_name" value={className} onChange={(e) => { setClassNameDraft(e.target.value); setStudentDirty(true); setNotice(null) }} />
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="secondary" onClick={onSaveStudent} disabled={saveStudent.isPending || !studentDirty}>
