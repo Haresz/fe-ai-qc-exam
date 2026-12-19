@@ -322,8 +322,11 @@ export const copy = {
       primaryAction: 'Mulai mengoreksi',
       navigationLabel: 'Navigasi utama',
       menuLabel: 'Buka menu',
+      menuOpen: 'Buka menu navigasi',
+      menuClose: 'Tutup menu navigasi',
     },
     hero: {
+      eyebrow: 'Untuk guru dan sekolah',
       headline: 'Koreksi satu kelas lebih cepat, nilai tetap Anda yang tentukan.',
       subheadline:
         'Foto kunci jawaban dan lembar jawaban murid. Asisten membaca dan memberi saran nilai, Anda cek dan simpan.',
@@ -341,7 +344,37 @@ export const copy = {
         scoreLabel: 'Saran AI',
         scoreValue: '78 / 100',
         editAction: 'Ubah nilai',
+        takePhoto: 'Ambil foto',
+        saveFinal: 'Simpan nilai akhir',
+        completed: 'Selesai dinilai',
+        sceneLabel: (scene: number) => `Tampilkan contoh langkah ${scene}`,
+        sceneNames: ['Foto lembar jawaban', 'Dibaca otomatis', 'Hasil'],
+        progressLabel: 'Pilih contoh tampilan',
+        pause: 'Jeda animasi contoh',
+        play: 'Putar animasi contoh',
+        screenReaderFlow:
+          'Contoh alur: foto lembar jawaban, hasil baca otomatis dengan tanda Perlu dicek, lalu nilai akhir yang Anda simpan.',
+        answerRows: [
+          { number: 1, value: 'A' },
+          { number: 2, value: 'C' },
+          { number: 3, value: 'Perlu dicek' },
+        ],
       },
+    },
+    audience: {
+      title: 'Untuk siapa',
+      items: [
+        {
+          key: 'teacher',
+          title: 'Guru',
+          description: 'Koreksi satu kelas lebih cepat, nilai tetap Anda yang tentukan.',
+        },
+        {
+          key: 'school',
+          title: 'Sekolah',
+          description: 'Penilaian yang lebih rapi dan konsisten antar kelas.',
+        },
+      ],
     },
     howItWorks: {
       title: 'Cara kerja',
@@ -395,13 +428,13 @@ export const copy = {
         },
         {
           key: 'details',
-          title: 'Rincian soal yang salah',
+          title: 'Rincian soal yang salah per murid',
           description: 'Lihat jawaban murid, kunci jawaban, dan rincian nilai per soal.',
         },
         {
           key: 'saved',
-          title: 'Data tersimpan otomatis',
-          description: 'Ujian dan hasil yang sudah Anda simpan dapat dibuka kembali saat diperlukan.',
+          title: 'Draf tersimpan otomatis',
+          description: 'Draf pekerjaan tersimpan otomatis agar dapat Anda lanjutkan.',
         },
       ],
     },
@@ -424,15 +457,15 @@ export const copy = {
           answer: 'Bisa. Anda dapat mengubah nilai per soal sebelum menekan “Simpan nilai akhir”.',
         },
         {
-          key: 'security',
-          question: 'Apakah data murid aman?',
-          // TODO: Confirm data retention, deletion, and protection details before publishing.
-          answer: 'Gunakan akun pribadi dan jangan bagikan kata sandi Anda. Informasi tentang penyimpanan data akan ditambahkan.',
+          key: 'questionTypes',
+          question: 'Apakah bisa untuk pilihan ganda dan uraian?',
+          answer: 'Bisa. Anda dapat mengatur pilihan ganda, isian singkat, dan uraian. Saran nilai uraian tetap perlu Anda periksa.',
         },
         {
-          key: 'questionTypes',
-          question: 'Apakah bisa untuk uraian dan pilihan ganda?',
-          answer: 'Bisa. Anda dapat mengatur pilihan ganda, isian singkat, dan uraian. Saran nilai uraian tetap perlu Anda periksa.',
+          key: 'security',
+          question: 'Bagaimana data murid diperlakukan?',
+          // TODO: Confirm data usage, retention, deletion, and protection details before publishing.
+          answer: 'Informasi tentang penggunaan, penyimpanan, dan penghapusan data murid akan ditambahkan.',
         },
         {
           key: 'pricing',

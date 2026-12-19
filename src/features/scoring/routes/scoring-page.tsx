@@ -133,7 +133,7 @@ export function ScoringPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm text-[var(--color-text-muted)]">
-            <Link to="/">{copy.app.back}</Link>
+            <Link to="/exams">{copy.app.back}</Link>
           </p>
           <h1 className="mt-2 text-2xl font-bold text-[var(--color-text)]">{copy.scoring.title}</h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.scoring.subtitle}</p>

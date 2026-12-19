@@ -20,6 +20,6 @@ export function PublicOnlyRoute() {
   if (isLoading) {
     return <div className="p-6 text-sm text-[var(--color-text-muted)]">{copy.app.loading}</div>
   }
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to="/exams" replace />
   return <Outlet />
 }

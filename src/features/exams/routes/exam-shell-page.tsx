@@ -29,7 +29,7 @@ export function ExamShellPage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-sm text-[var(--color-text-muted)]">
-                  <NavLink to="/">{copy.app.back}</NavLink>
+                  <NavLink to="/exams" end>{copy.app.back}</NavLink>
                 </p>
                 <h1 className="mt-2 text-2xl font-bold text-[var(--color-text)]">{exam.title}</h1>
                 <p className="mt-1 text-sm text-[var(--color-text-muted)]">

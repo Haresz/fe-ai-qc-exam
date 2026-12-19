@@ -47,6 +47,10 @@
     min-height: 100vh;
   }
 
+  body:has(.landing-page) {
+    min-width: 0;
+  }
+
   ul,
   ol {
     margin: 0;
@@ -77,5 +81,70 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes landing-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-enter {
+  animation: landing-enter 450ms ease-out both;
+}
+
+.landing-enter-delay-1 {
+  animation-delay: 90ms;
+}
+
+.landing-enter-delay-2 {
+  animation-delay: 180ms;
+}
+
+.landing-enter-delay-3 {
+  animation-delay: 270ms;
+}
+
+.landing-enter-delay-4 {
+  animation-delay: 360ms;
+}
+
+@keyframes landing-row-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-scene-active .landing-row {
+  animation: landing-row-enter 300ms ease-out both;
+}
+
+.landing-scene-active .landing-row:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.landing-scene-active .landing-row:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.landing-section {
+  scroll-margin-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-enter,
+  .landing-scene-active .landing-row {
+    animation: none;
   }
 }
